@@ -1,4 +1,4 @@
-const DB = 'ТВОЯ_НОВАЯ_ССЫЛКА_FIREBASE'.replace(/\/$/, '');
+const DB = 'https://strelrussia-9801c-default-rtdb.firebaseio.com/'.replace(/\/$/, '');
 let currentUser = JSON.parse(localStorage.getItem('strel_user')) || null;
 let db = { users: {}, nodes: {}, subtabs: {}, topics: {}, posts: {} };
 let pathStack = ['root'], activeTopicId = null, activeSubtabId = null, targetPid = null;
