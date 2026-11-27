@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Форум STREL RUSSIA | CRMP Mobile</title>
+	<link rel="stylesheet" href="style.css">
+	<link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+	<header class="header">
+		<div class="container header-inner">
+			<a href="#" class="logo" onclick="goHome(); return false;">
+				<img src="logo.png" alt="SR" class="logo-img" onerror="this.style.display='none'">
+				<div>STREL <span>RUSSIA</span></div>
+			</a>
+			<nav class="nav">
+				<a href="#" class="nav-link active" id="nav-forums" onclick="goHome(); return false;">Форумы</a>
+				<a href="#" class="nav-link" id="nav-new" onclick="showTab('new'); return false;">Что нового</a>
+				<a href="#" class="nav-link" id="nav-users" onclick="showTab('users'); return false;">Пользователи</a>
+			</nav>
+			<div class="auth-buttons" id="auth-area"></div>
+		</div>
+	</header>
+
+	<main class="container main-layout">
+		<div class="forum-content">
+
+			<div id="tab-forums">
+				<div class="top-action-bar" style="flex-wrap: wrap; gap: 10px;">
+					<div class="breadcrumb" id="breadcrumbs"></div>
+					<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+						<button class="btn btn-login" id="btn-back" style="display: none;" onclick="goBack()">← Назад</button>
+						<button class="btn btn-login" onclick="openSubModal()">+ Вкладка</button>
+						<button class="btn btn-login" id="btn-new-subtab" style="display: none;" onclick="openSubtabModal()">+ Подвкладка</button>
+						<button class="btn btn-register" id="btn-new-topic" style="display: none;" onclick="openTopicModal()">+ Тема</button>
+					</div>
+				</div>
+				<div id="explorer-content"></div>
+			</div>
+
+			<div id="tab-subtab" style="display: none;">
+				<div class="top-action-bar" style="flex-wrap: wrap; gap: 10px;">
+					<span class="breadcrumb" id="subtab-breadcrumb"></span>
+					<div style="display: flex; gap: 8px;">
+						<button class="btn btn-login" id="btn-toggle-subtab" style="display: none;" onclick="toggleSubtabLock()"></button>
+						<button class="btn btn-login" onclick="closeSubtab()">← Назад во вкладку</button>
+					</div>
+				</div>
+				<section class="category-block">
+					<div class="category-header"><h2 id="subtab-view-title"></h2></div>
+					<div class="widget-body" id="subtab-view-body" style="font-size: 14px; line-height: 1.7;"></div>
+				</section>
+				<section class="category-block" id="subtab-replies-block" style="display: none;">
+					<div class="category-header"><h2>💬 Ответы в подвкладке</h2></div>
+					<div id="subtab-posts-container"></div>
+				</section>
+				<section class="category-block" id="subtab-closed-notice" style="display: none;">
+					<div class="widget-body" style="color: var(--red); font-weight: 600; text-align: center;">🔒 Данная подвкладка закрыта для дальнейших ответов.</div>
+				</section>
+				<section class="category-block" id="subtab-reply-section">
+					<div class="category-header"><h2>✍️ Написать ответ</h2></div>
+					<div class="widget-body">
+						<textarea id="subtab-reply-text" class="neon-input" rows="4" placeholder="Введите ваш ответ или заявление..."></textarea>
+						<button class="btn btn-register" style="margin-top: 10px;" onclick="submitSubtabReply()">Отправить</button>
+					</div>
+				</section>
+			</div>
+
+			<div id="tab-new" style="display: none;">
+				<div class="top-action-bar"><span class="breadcrumb">Главная / Последняя активность</span><button class="btn btn-login" onclick="goHome()">← На главную</button></div>
+				<section class="category-block"><div class="category-header"><h2>🔥 Последние темы на форуме</h2></div><div class="forum-list" id="whats-new-list"></div></section>
+			</div>
+
+			<div id="tab-users" style="display: none;">
+				<div class="top-action-bar"><span class="breadcrumb">Главная / Пользователи проекта</span><button class="btn btn-login" onclick="goHome()">← На главную</button></div>
+				<section class="category-block"><div class="category-header"><h2>👥 Зарегистрированные участники</h2></div><div class="widget-body" id="users-directory"></div></section>
+			</div>
+
+			<div id="tab-topic" style="display: none;">
+				<div class="top-action-bar"><span class="breadcrumb" id="topic-breadcrumb"></span><button class="btn btn-login" onclick="closeTopic()">← Назад во вкладку</button></div>
+				<section class="category-block"><div class="category-header"><h2 id="topic-view-title"></h2></div><div id="topic-posts-container"></div></section>
+				<section class="category-block">
+					<div class="category-header"><h2>✍️ Написать ответ</h2></div>
+					<div class="widget-body">
+						<textarea id="reply-text" class="neon-input" rows="4" placeholder="Введите текст ответа..."></textarea>
+						<button class="btn btn-register" style="margin-top: 10px;" onclick="submitReply()">Отправить</button>
+					</div>
+				</section>
+			</div>
+
+		</div>
+
+		<aside class="sidebar">
+			<div class="widget">
+				<div class="widget-header">Команда проекта</div>
+				<div class="widget-body"><div style="color: var(--muted); font-size: 13px;">Список администрации пуст</div></div>
+			</div>
+		</aside>
+	</main>
+
+	<footer class="footer"><div class="container"><p>© 2026 STREL RUSSIA CRMP. Все права защищены.</p></div></footer>
+	<div id="modals-container"></div>
+	<div class="toast" id="toast"></div>
+	<script src="script.js"></script>
+</body>
+</html>
