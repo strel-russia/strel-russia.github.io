@@ -100,3 +100,12 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
 	.forum-item { grid-template-columns: 42px 1fr; }
 	.forum-stats, .forum-last-post { display: none; }
 }
+/* Новые должности администрации и медиа */
+.r-gs-zgs { color: #ffca28; font-weight: 700; }
+.r-senior-admin { color: #ff7043; font-weight: 700; }
+.r-admin { color: #42a5f5; font-weight: 700; }
+.r-senior-moder { color: #26c6da; font-weight: 700; }
+.r-moder { color: #66bb6a; font-weight: 700; }
+.r-junior-moder { color: #9ccc65; font-weight: 600; }
+.r-pr-manager { color: #ec407a; font-weight: 700; }
+.r-media-partner { color: #ab47bc; font-weight: 700; text-shadow: 0 0 8px rgba(171, 71, 188, 0.5); }
