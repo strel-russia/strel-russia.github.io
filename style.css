@@ -1,0 +1,102 @@
+:root {
+	--bg-main: #050c08;
+	--bg-card: #0b1710;
+	--bg-hover: #12261b;
+	--border: #1b3d2b;
+	--text: #ffffff;
+	--muted: #8cb39c;
+	--green: #00e65c;
+	--red: #ff1e3c;
+	--glow-green: rgba(0, 230, 92, 0.35);
+	--glow-red: rgba(255, 30, 60, 0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Montserrat', sans-serif; background: radial-gradient(circle at 50% 0%, #0d2b1a 0%, #050c08 70%) var(--bg-main); color: var(--text); line-height: 1.5; min-height: 100vh; }
+a { text-decoration: none; color: inherit; transition: 0.2s; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 15px; }
+
+/* Шапка и логотип */
+.header { background: rgba(11, 23, 16, 0.95); border-bottom: 1px solid var(--border); box-shadow: 0 4px 25px rgba(0, 230, 92, 0.14); position: sticky; top: 0; z-index: 100; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 800; letter-spacing: 1px; color: var(--green); text-shadow: 0 0 12px var(--glow-green); cursor: pointer; }
+.logo span { color: var(--red); text-shadow: 0 0 15px var(--glow-red); }
+.logo-img { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--green); box-shadow: 0 0 14px var(--glow-red); object-fit: cover; }
+.nav { display: flex; gap: 25px; }
+.nav-link { font-weight: 600; font-size: 14px; color: var(--muted); padding: 23px 0; border-bottom: 2px solid transparent; }
+.nav-link:hover, .nav-link.active { color: #fff; border-bottom-color: var(--green); text-shadow: 0 0 10px var(--green); }
+
+/* Кнопки (зеленые и красные) */
+.auth-buttons { display: flex; align-items: center; gap: 10px; }
+.btn { padding: 8px 18px; border-radius: 6px; font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s; }
+.btn-login { background: transparent; border: 1.5px solid var(--green); color: var(--green); box-shadow: 0 0 10px rgba(0, 230, 92, 0.15); }
+.btn-login:hover { background: var(--green); color: #050c08; box-shadow: 0 0 18px var(--glow-green); }
+.btn-register { background: linear-gradient(90deg, #b8001f, var(--red)); border: 1px solid #ff5c72; color: #fff; box-shadow: 0 0 15px var(--glow-red); }
+.btn-register:hover { box-shadow: 0 0 25px var(--red); transform: translateY(-1px); }
+.full-width { width: 100%; margin-top: 15px; padding: 11px; }
+.user-badge { display: flex; align-items: center; gap: 8px; background: rgba(0, 230, 92, 0.12); border: 1px solid var(--green); padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+.user-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+/* Сетка и блоки */
+.top-action-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.breadcrumb { font-size: 13px; color: var(--muted); }
+.main-layout { display: grid; grid-template-columns: 1fr 310px; gap: 20px; margin: 25px auto 40px; }
+.category-block, .widget { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; overflow: hidden; }
+.category-header, .widget-header { background: linear-gradient(90deg, rgba(0, 230, 92, 0.18), rgba(255, 30, 60, 0.12)); border-bottom: 1px solid var(--border); border-left: 4px solid var(--red); padding: 12px 18px; }
+.category-header h2 { font-size: 15px; font-weight: 800; text-transform: uppercase; }
+.widget-header { font-size: 14px; font-weight: 800; border-left-color: var(--green); }
+.widget-body { padding: 15px 16px; }
+
+/* Строки форума и плашки */
+.forum-item { display: grid; grid-template-columns: 45px 1fr 140px 230px; align-items: center; gap: 15px; padding: 15px 18px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.forum-item:last-child { border-bottom: none; }
+.forum-item:hover { background: var(--bg-hover); }
+.forum-icon { width: 42px; height: 42px; border-radius: 8px; background: #102419; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: var(--muted); }
+.forum-icon.unread { border-color: var(--green); color: var(--green); box-shadow: 0 0 12px var(--glow-green); }
+.forum-title { font-size: 15px; font-weight: 600; }
+.forum-item:hover .forum-title { color: var(--green); }
+.forum-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.sub-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.sub-tag { font-size: 11px; background: rgba(255, 30, 60, 0.14); border: 1px solid rgba(255, 30, 60, 0.35); padding: 2px 8px; border-radius: 4px; color: #ff8596; }
+.forum-stats { display: flex; justify-content: space-around; text-align: center; font-size: 12px; color: var(--muted); }
+.forum-stats span { display: block; font-size: 14px; font-weight: 600; color: #fff; }
+.forum-last-post { font-size: 12px; border-left: 1px solid var(--border); padding-left: 15px; }
+.last-post-title { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.last-post-meta { color: var(--muted); margin-top: 3px; }
+
+/* Роли, посты и окна */
+.r-founder { color: #ff1e3c; font-weight: 800; text-shadow: 0 0 8px var(--glow-red); }
+.r-co-founder { color: #ff4d67; font-weight: 800; }
+.r-project-team { color: #00e65c; font-weight: 700; text-shadow: 0 0 8px var(--glow-green); }
+.r-head-admin { color: #ff6b00; font-weight: 700; }
+.r-co-head-admin { color: #ffa500; font-weight: 700; }
+.r-technical-specialist { color: #00f3ff; font-weight: 700; }
+.r-administrative-supervisor { color: #38bdf8; font-weight: 700; }
+.r-player { color: var(--muted); font-weight: 600; }
+
+.staff-item, .user-card-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; background: #102419; border: 1.5px solid var(--green); color: var(--green); flex-shrink: 0; }
+.staff-name { font-size: 13px; font-weight: 600; }
+.staff-role { font-size: 11px; }
+.post-item { display: grid; grid-template-columns: 180px 1fr; border-bottom: 1px solid var(--border); }
+.post-author { padding: 20px; background: rgba(5, 12, 8, 0.6); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.role-badge { font-size: 11px; padding: 3px 10px; border-radius: 4px; background: rgba(255, 30, 60, 0.16); border: 1px solid var(--red); }
+.post-content { padding: 20px; font-size: 14px; }
+.post-date { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(6px); z-index: 999; align-items: center; justify-content: center; padding: 15px; }
+.modal-box { background: var(--bg-card); border: 1.5px solid var(--green); box-shadow: 0 0 30px var(--glow-green); border-radius: 12px; width: 100%; max-width: 420px; padding: 22px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.modal-close { background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
+.input-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 12px 0 6px; }
+.neon-input { width: 100%; background: #050c08; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; color: #fff; font-family: inherit; font-size: 13px; outline: none; }
+.neon-input:focus { border-color: var(--green); box-shadow: 0 0 10px var(--glow-green); }
+.toast { position: fixed; bottom: 25px; right: 25px; background: var(--bg-card); border: 1px solid var(--red); box-shadow: 0 0 20px var(--glow-red); padding: 12px 20px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: 0.3s; z-index: 1000; }
+.toast.show { opacity: 1; }
+.footer { border-top: 1px solid var(--border); padding: 20px 0; text-align: center; font-size: 13px; color: var(--muted); background: var(--bg-card); }
+
+@media (max-width: 960px) {
+	.main-layout, .post-item { grid-template-columns: 1fr; }
+	.forum-item { grid-template-columns: 42px 1fr; }
+	.forum-stats, .forum-last-post { display: none; }
+}
