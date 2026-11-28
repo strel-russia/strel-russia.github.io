@@ -11,9 +11,21 @@
 	<header class="header">
 		<div class="header-inner">
 			<a class="logo" onclick="goHome()">
-				<div class="logo-icon">SR</div>
-				<span class="logo-text">Strel Russia</span>
+				<div class="logo-icon" style="background:linear-gradient(135deg,#060a08,#13211a);border:1.5px solid #00e676;box-shadow:0 0 16px rgba(0,230,118,0.65);">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+						<polygon points="12,2 15,9 22,9.5 16.5,14 18.2,21 12,17.2 5.8,21 7.5,14 2,9.5 9,9" fill="url(#srGrad)" stroke="#69f0ae" stroke-width="0.7"/>
+						<defs>
+							<linearGradient id="srGrad" x1="0" y1="0" x2="24" y2="24">
+								<stop offset="0%" stop-color="#ff1744"/>
+								<stop offset="50%" stop-color="#ff5252"/>
+								<stop offset="100%" stop-color="#00e676"/>
+							</linearGradient>
+						</defs>
+					</svg>
+				</div>
+				<span class="logo-text" style="background:linear-gradient(90deg,#ff1744,#ffffff,#00e676);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(0,230,118,0.45));">Strel Russia</span>
 			</a>
+
 			<nav class="nav">
 				<a class="nav-link active" id="nav-forums" onclick="showTab('forums')">Форумы</a>
 				<a class="nav-link" id="nav-new" onclick="showTab('new')">Что нового</a>
